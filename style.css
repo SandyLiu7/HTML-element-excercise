@@ -1,0 +1,536 @@
+:root{
+  --bg:#0b0b0c;
+  --fg:rgba(255,255,255,.92);
+  --muted:rgba(255,255,255,.62);
+  --line:rgba(255,255,255,.18);
+  --panel:rgba(255,255,255,.06);
+}
+
+*{
+  box-sizing:border-box;
+}
+
+body{
+  margin:0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background:
+    radial-gradient(900px 600px at 30% 10%, rgba(255,255,255,.06), transparent 60%),
+    var(--bg);
+  color:var(--fg);
+  min-height:100vh;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* page wrapper */
+.wrap{
+  width:min(900px, 92vw);
+  padding:28px 0;
+}
+
+/* header */
+header{
+  margin-bottom:18px;
+}
+
+h1{
+  margin:0 0 6px;
+  font-size:20px;
+  letter-spacing:.2px;
+}
+
+p{
+  margin:0;
+  font-size:13px;
+  color:var(--muted);
+  line-height:1.4;
+}
+
+/* vertical stack */
+.stack{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+
+/* big clickable column */
+.colLink{
+  display:block;
+  text-decoration:none;
+  color:inherit;
+
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:18px;
+
+  background: linear-gradient(
+    180deg,
+    rgba(255,255,255,.06),
+    rgba(255,255,255,.03)
+  );
+
+  transition:
+    transform .12s ease,
+    background .12s ease,
+    border-color .12s ease;
+}
+
+.colLink:hover{
+  transform: translateY(-2px);
+  border-color: rgba(255,255,255,.30);
+  background: linear-gradient(
+    180deg,
+    rgba(255,255,255,.10),
+    rgba(255,255,255,.04)
+  );
+}
+
+/* top row inside column */
+.colTop{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:12px;
+  margin-bottom:8px;
+}
+
+.title{
+  font-size:16px;
+  font-weight:600;
+}
+
+.meta{
+  font-size:12px;
+  color:var(--muted);
+  white-space:nowrap;
+}
+
+.desc{
+  font-size:13px;
+  color:var(--muted);
+  line-height:1.45;
+}
+
+/* small button-like label */
+.pill{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+
+  margin-top:12px;
+  padding:8px 12px;
+
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,.16);
+  background: rgba(0,0,0,.25);
+
+  font-size:12px;
+}
+
+.dot{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background: rgba(255,255,255,.6);
+}
+
+/* =========================
+   Expected — Inside control
+   ========================= */
+
+.outsideText{
+  margin-top:10px;
+  font-size:12px;
+  color:rgba(255,255,255,.45);
+}
+
+/* 1) Containment */
+.exContain{
+  padding:14px;
+  border:1px solid rgba(255,255,255,.20);
+  background: rgba(255,255,255,.06);
+  border-radius:12px;
+}
+
+.exContain p{
+  margin:0;
+  font-size:13px;
+}
+
+/* 2) Opacity scope */
+.exOpacity{
+  padding:14px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,.20);
+  background: rgba(255,255,255,.08);
+
+  opacity:0.45; /* affects everything inside */
+}
+
+.exOpacity p{
+  margin:0 0 6px;
+  font-size:13px;
+}
+
+/* 3) Visibility control */
+.exVisibility{
+  padding:14px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,.20);
+  background: rgba(255,255,255,.05);
+
+  opacity:0.25;
+  pointer-events:none; /* inside disabled as a group */
+}
+
+.exVisibility p{
+  margin:0;
+  font-size:13px;
+}
+
+/* =========================
+   Expected — Visibility & Existence
+   ========================= */
+
+.visWrap{
+  display:flex;
+  gap:14px;
+}
+
+/* common box */
+.visBox{
+  width:120px;
+  padding:10px;
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,.25);
+  background: rgba(255,255,255,.08);
+  font-size:12px;
+}
+
+/* 1) visibility: hidden */
+.isHidden{
+  visibility:hidden;
+}
+
+/* 2) display: none */
+.isNone{
+  display:none;
+}
+
+/* 3) pointer-events: none */
+.isDisabled{
+  opacity:0.1;
+  pointer-events:none;
+}
+
+.visBox button{
+  margin-top:6px;
+  width:100%;
+  font-size:11px;
+}
+
+/* =========================
+   Expected — Existence vs Interaction (3 states)
+   ========================= */
+
+.triGrid{
+  display:grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap:14px;
+  width:100%;
+  max-width:820px;
+}
+
+@media (max-width: 760px){
+  .triGrid{ grid-template-columns: 1fr; }
+}
+
+.triFrame{
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:14px;
+  background: rgba(255,255,255,.03);
+  padding:12px;
+  min-height:190px;
+}
+
+.triLabel{
+  font-size:12px;
+  color:var(--muted);
+  margin-bottom:10px;
+  line-height:1.3;
+}
+
+.triTop, .triBottom{
+  font-size:12px;
+  color:rgba(255,255,255,.70);
+  padding:6px 8px;
+  border-radius:10px;
+  border:1px dashed rgba(255,255,255,.18);
+}
+
+.triTop{ margin-bottom:10px; }
+.triBottom{ margin-top:10px; }
+
+.triTarget{
+  padding:10px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,.22);
+  background: rgba(255,255,255,.08);
+  position:relative;
+}
+
+.triBtn{
+  width:100%;
+  padding:10px 10px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,.20);
+  background: rgba(0,0,0,.25);
+  color: rgba(255,255,255,.88);
+  font-size:12px;
+  cursor:pointer;
+}
+
+/* A) does not exist: removed from layout, Bottom moves up */
+.isNone{
+  display:none;
+}
+
+/* B) exists but no interaction */
+.isDisabled{
+  opacity:.55;
+  pointer-events:none; /* button will not click/hover */
+}
+
+/* C) interactive: visible + hover/focus feedback */
+.isInteractive .triPop{
+  position:absolute;
+  left:10px;
+  right:10px;
+  bottom:56px;
+
+  padding:10px 10px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,.22);
+  background: rgba(0,0,0,.55);
+  backdrop-filter: blur(8px);
+
+  font-size:12px;
+  color: rgba(255,255,255,.86);
+
+  opacity:0;
+  transform: translateY(6px);
+  transition: opacity .15s ease, transform .15s ease;
+}
+
+/* hover */
+.isInteractive:hover .triPop{
+  opacity:1;
+  transform: translateY(0);
+}
+
+/* keyboard focus support */
+.isInteractive .triBtn:focus-visible + .triPop{
+  opacity:1;
+  transform: translateY(0);
+  outline: none;
+}
+
+/* =========================
+   Subvert (simple) — same tri frame
+   ========================= */
+
+/* A) none but appears anyway */
+.triFrame{
+  position:relative; /* allow overlay layers */
+}
+
+.svAppear{
+  margin-top:10px;
+  padding:10px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,.22);
+  background: rgba(0,0,0,.45);
+  font-size:12px;
+  color:rgba(255,255,255,.86);
+}
+
+/* A’s ghost layer looks “unwanted” */
+.svAppear{
+  outline: 1px dashed rgba(255,255,255,.18);
+}
+
+/* B) no interaction but still reacts */
+.svNoInteractButReact .svPop2{
+  position:absolute;
+  left:12px;
+  right:12px;
+  top:58px;
+
+  padding:10px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,.22);
+  background: rgba(0,0,0,.55);
+  backdrop-filter: blur(8px);
+
+  font-size:12px;
+  color:rgba(255,255,255,.86);
+
+  opacity:0;
+  transform: translateY(8px);
+  transition: opacity .15s ease, transform .15s ease;
+}
+
+/* Hovering the FRAME triggers feedback (even though the button itself is disabled) */
+.svNoInteractButReact:hover .svPop2{
+  opacity:1;
+  transform: translateY(0);
+}
+
+/* C) interactive but “dead” feedback */
+.triBtnDead{
+  transition: none !important;
+}
+
+.triBtnDead:hover{
+  /* intentionally no visual response */
+  transform:none;
+  background: rgba(0,0,0,.25);
+}
+
+/* small explanation note */
+.svNote{
+  margin-top:8px;
+  font-size:12px;
+  color:rgba(255,255,255,.55);
+}
+
+/* A) invisible but occupies space (simple + obvious) */
+.svInvisibleBlock .svBlock{
+  height:64px;                 /* makes the gap obvious */
+  border-radius:12px;
+  opacity:0;                   /* invisible */
+  border:1px dashed rgba(255,255,255,.22);
+  background: rgba(255,255,255,.06);
+  transition: opacity .12s ease;
+}
+
+/* On hover, reveal the hidden div so audience understands what happened */
+.svInvisibleBlock:hover .svBlock{
+  opacity:1;
+}
+
+/* Optional: show a small explanation only on hover */
+.svInvisibleBlock::after{
+  content:"";
+}
+
+.svInvisibleBlock:hover::after{
+  content:"Invisible div still takes space.";
+  display:block;
+  margin-top:8px;
+  font-size:12px;
+  color:rgba(255,255,255,.55);
+}
+
+/* =========================
+   Other page — DIV as a / ul / hr
+   ========================= */
+
+.otherNote{
+  font-size:12px;
+  color:rgba(255,255,255,.55);
+  margin:8px 0 10px;
+  line-height:1.3;
+}
+
+/* A) DIV as <a> (navigation) */
+.asLink{
+  padding:12px 12px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,.22);
+  background: rgba(255,255,255,.06);
+
+  text-decoration: underline;
+  text-underline-offset: 4px;
+
+  cursor:pointer;
+  user-select:none;
+}
+
+.asLink:hover{
+  background: rgba(255,255,255,.10);
+}
+
+.asLink:focus-visible{
+  outline:2px solid rgba(255,255,255,.35);
+  outline-offset:2px;
+}
+
+/* B) DIV as <ul> (grouping) */
+.asList{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  padding:10px;
+  border-radius:14px;
+  border:1px solid rgba(255,255,255,.18);
+  background: rgba(255,255,255,.03);
+}
+
+/* group behavior: hover the whole list affects items */
+.asList:hover .asItem{
+  background: rgba(255,255,255,.08);
+  border-color: rgba(255,255,255,.22);
+}
+
+.asItem{
+  padding:10px 10px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,.16);
+  background: rgba(0,0,0,.18);
+  font-size:12px;
+  color:rgba(255,255,255,.82);
+}
+
+/* C) DIV as <hr> (separation) */
+.asBlock{
+  width:100%;
+  padding:10px;
+  border-radius:14px;
+  border:1px solid rgba(255,255,255,.18);
+  background: rgba(255,255,255,.03);
+}
+
+.asPara{
+  font-size:12px;
+  color:rgba(255,255,255,.78);
+  padding:6px 6px;
+}
+
+.asHr{
+  height:1px;
+  background: rgba(255,255,255,.28);
+  margin:10px 2px;
+  border-radius:999px;
+}
+
+/* =========================
+   Block titles (A / B / C)
+   ========================= */
+
+.triIndex{
+  font-size:12px;
+  color:rgba(255,255,255,.45);
+  margin-bottom:4px;
+}
+
+.blockTitle{
+  font-size:16px;          /* 比正文明显大 */
+  font-weight:600;
+  line-height:1.3;
+  margin:0 0 12px;
+
+  color:rgba(255,255,255,.92);
+}

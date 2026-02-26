@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Subvert / Contradict</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <main class="wrap">
+    <header>
+      <h1>Subvert / Contradict</h1>
+    </header>
+
+    <section class="sketchGrid">
+      <div class="sketch">
+        <h2>3 Subversions</h2>
+        <div class="demoArea">
+          <div class="triGrid">
+
+            <!-- A -->
+<div class="triFrame svInvisibleBlock">
+  <div class="triLabel">A) invisible, but still occupies space</div>
+  <div class="triTop">Top</div>
+
+  <!-- This DIV is in the layout, but invisible -->
+  <div class="svBlock" aria-label="invisible div in layout"></div>
+
+  <div class="triBottom">Bottom (notice the gap)</div>
+</div>
+
+            <!-- B -->
+            <div class="triFrame svNoInteractButReact">
+              <div class="triLabel">B) no interaction, but still reacts</div>
+              <div class="triTop">Top</div>
+
+              <div class="triTarget isDisabled">
+                <button type="button" class="triBtn">Button</button>
+              </div>
+
+              <div class="svPop2">It reacts even though you can’t click.</div>
+
+              <div class="triBottom">Bottom</div>
+            </div>
+
+            <!-- C -->
+            <div class="triFrame">
+              <div class="triLabel">C) interactive, but no feedback</div>
+              <div class="triTop">Top</div>
+
+              <div class="triTarget">
+                <button type="button" class="triBtn triBtnDead">Click me</button>
+                <div class="svNote">No hover animation, no pop-up. </div>
+              </div>
+
+              <div class="triBottom">Bottom</div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

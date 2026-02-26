@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DIV as Other Elements</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <main class="wrap">
+    <header>
+      <h1>DIV as Other Elements</h1>
+    </header>
+
+    <section class="sketchGrid">
+      <div class="sketch">
+        <div class="demoArea">
+          <div class="triGrid">
+
+            <!-- A) div as <a> -->
+            <div class="triFrame">
+              <div class="triIndex"></div>
+              <h3 class="blockTitle">DIV as &lt;a&gt; — Navigation</h3>
+              <div class="otherNote">Click or press Enter.</div>
+
+              <div
+                class="asLink"
+                role="link"
+                tabindex="0"
+                data-href="expected.html"
+                aria-label="Go to expected page"
+              >
+                Go to another page (but this is a div)
+              </div>
+            </div>
+
+            <!-- B) div as <ul> -->
+            <div class="triFrame">
+              <div class="triIndex"></div>
+              <h3 class="blockTitle">DIV as &lt;ul&gt; — Grouping</h3>
+              <div class="otherNote">A set of items, styled + behaved as one group.</div>
+
+              <div class="asList" role="list" aria-label="List made of divs">
+                <div class="asItem" role="listitem">Item 01</div>
+                <div class="asItem" role="listitem">Item 02</div>
+                <div class="asItem" role="listitem">Item 03</div>
+              </div>
+            </div>
+
+            <!-- C) div as <hr> -->
+            <div class="triFrame">
+              <div class="triIndex"></div>
+              <h3 class="blockTitle">DIV as &lt;hr&gt; — Separation</h3>
+              <div class="otherNote">Changes reading rhythm.</div>
+
+              <div class="asBlock">
+                <div class="asPara">Block above</div>
+                <div class="asHr" aria-hidden="true"></div>
+                <div class="asPara">Block below</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // DIV as <a>: click + Enter
+    function activateDivLink(el){
+      const href = el.dataset.href;
+      if(!href) return;
+      window.location.href = href;
+    }
+
+    document.addEventListener("click", (e) => {
+      const el = e.target.closest(".asLink");
+      if(!el) return;
+      activateDivLink(el);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      const el = document.activeElement;
+      if(!el || !el.classList.contains("asLink")) return;
+      if(e.key === "Enter"){
+        e.preventDefault();
+        activateDivLink(el);
+      }
+    });
+  </script>
+</body>
+</html>

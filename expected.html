@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Expected Physical Experience</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <main class="wrap">
+    <header>
+      <h1>Expected Physical Experience</h1>
+    </header>
+
+    <section class="sketchGrid">
+
+      <!-- 1) Containment -->
+      <div class="sketch">
+        <h2>Containment</h2>
+        <div class="demoArea">
+          <div class="exContain">
+            <p>This text is inside the div.</p>
+          </div>
+          <p class="outsideText">This text is outside the div.</p>
+        </div>
+      </div>
+
+      <!-- 2) Opacity scope -->
+      <div class="sketch">
+        <h2>Opacity as Inside Scope</h2>
+        <div class="demoArea">
+          <div class="exOpacity">
+            <p>Opacity is applied to everything inside.</p>
+          </div>
+          <p class="outsideText">Outside is not affected.</p>
+        </div>
+      </div>
+
+     <div class="sketch">
+  <h2>Existence vs Interaction</h2>
+  <div class="demoArea">
+    <div class="triGrid">
+
+      <!-- A: div does not exist -->
+      <div class="triFrame">
+        <div class="triLabel">A) display: none (does not exist)</div>
+
+        <div class="triTop">Top</div>
+
+        <div class="triTarget isNone">
+          <button type="button" class="triBtn">Button</button>
+        </div>
+
+        <div class="triBottom">Bottom</div>
+      </div>
+
+      <!-- B: div exists but cannot interact -->
+      <div class="triFrame">
+        <div class="triLabel">B) pointer-events: none (exists, no interaction)</div>
+
+        <div class="triTop">Top</div>
+
+        <div class="triTarget isDisabled">
+          <button type="button" class="triBtn">Button</button>
+        </div>
+
+        <div class="triBottom">Bottom</div>
+      </div>
+
+      <!-- C: div exists and interactive -->
+      <div class="triFrame">
+        <div class="triLabel">C) interactive (hover)</div>
+
+        <div class="triTop">Top</div>
+
+        <div class="triTarget isInteractive">
+          <button type="button" class="triBtn">Hover me</button>
+          <div class="triPop">Pop-up feedback</div>
+        </div>
+
+        <div class="triBottom">Bottom</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+    </section>
+  </main>
+</body>
+</html>
